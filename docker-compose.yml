@@ -1,0 +1,22 @@
+version: '3.7'
+
+services:
+  web:
+    # Build the image from the Dockerfile in the current directory
+    build: .
+    
+    # Give the container a unique name
+    container_name: moonshot-real-app
+    
+    # Always restart the container if it stops
+    restart: always
+    
+    # This is the key change:
+    # It reads your .env file and passes the API key
+    # as an environment variable to the container.
+    env_file:
+      - .env
+    
+    # Map Port 80 on the EC2 server to Port 8050 inside the container
+    ports:
+      - "80:8050"
